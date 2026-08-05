@@ -1,0 +1,17 @@
+{
+    "name": "bauti/remeras",
+    "autoload": {
+        "psr-4": {
+            "Bauti\\Remeras\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Bautista Massenzio",
+            "email": "bautistamassenzio@gmail.com"
+        }
+    ],
+    "require": {
+        "phpmailer/phpmailer": "^7.1"
+    }
+}
