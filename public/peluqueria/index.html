@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STYLOS SALON UNISEX | Peluquería Unisex en Las Flores</title>
+  <meta
+    name="description"
+    content="STYLOS SALON UNISEX — Salón de peluquería unisex en Av. Sarmiento 271, Las Flores, Buenos Aires. Color + hidratación, cortes unisex, peinados y atención personalizada."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="Stylos Salon Unisex">
+        <span class="brand__name">STYLOS</span>
+        <span class="brand__tag">Salon Unisex</span>
+      </a>
+
+      <nav class="nav" id="mainNav" aria-label="Navegación principal">
+        <ul class="nav__links">
+          <li><a href="#servicios" class="nav__link">Servicios</a></li>
+          <li><a href="#salon" class="nav__link">El Salón</a></li>
+          <li><a href="#resenas" class="nav__link">Reseñas</a></li>
+          <li><a href="#horarios" class="nav__link">Horarios y Ubicación</a></li>
+        </ul>
+        <a href="reservar.php" class="btn btn--primary btn--sm">
+          Reservar turno
+        </a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero__content">
+          <div class="hero__status">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Las Flores, Provincia de Buenos Aires</span>
+          </div>
+
+          <h1 class="hero__title">
+            Tu estilo, cuidado en cada <em>detalle</em>.
+          </h1>
+
+          <p class="hero__desc">
+            Salón de peluquería unisex en el corazón de Las Flores. Especialistas en color,
+            hidratación capilar y cortes pensados para vos, con la atención cálida de siempre.
+          </p>
+
+          <div class="hero__actions">
+            <a href="reservar.php" class="btn btn--primary">
+              Reservar turno
+            </a>
+            <a href="#servicios" class="btn btn--outline-light">
+              Ver servicios
+            </a>
+          </div>
+
+          <div class="hero__meta">
+            <div class="hero__meta-item">
+              <span class="hero__meta-label">Ubicación</span>
+              <span class="hero__meta-value">Av. Sarmiento 271, Las Flores</span>
+            </div>
+            <div class="hero__meta-item">
+              <span class="hero__meta-label">Valoración Google</span>
+              <span class="hero__meta-value">4,3 / 5 ★ (7 reseñas)</span>
+            </div>
+            <div class="hero__meta-item">
+              <span class="hero__meta-label">Turnos y consultas</span>
+              <span class="hero__meta-value">+54 9 2244 42-5227</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="services__header">
+          <div>
+            <span class="eyebrow">Nuestros Servicios</span>
+            <h2 class="section-title">Cuidado capilar unisex</h2>
+            <p class="section-subtitle">
+              Trabajamos con dedicación y productos de calidad para cuidar la salud y el brillo de tu pelo.
+            </p>
+          </div>
+          <a href="reservar.php" class="btn btn--dark">
+            Solicitar turno ahora
+          </a>
+        </div>
+
+        <div class="services__grid">
+          <article class="service-card service-card--featured">
+            <div>
+              <span class="service-card__badge">Servicio destacado</span>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z" />
+                  <path d="M5 18l.9 2.1L8 21l-2.1.9L5 24l-.9-2.1L2 21l2.1-.9L5 18z" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Color + Hidratación</h3>
+              <p class="service-card__desc">
+                Nuestra combinación estrella: coloración personalizada para lograr el tono exacto que buscás, junto a una hidratación profunda que protege y devuelve suavidad.
+              </p>
+            </div>
+            <div class="service-card__footer">
+              <span>Especialidad de la casa</span>
+              <a href="reservar.php" class="service-card__link">
+                Reservar →
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <line x1="20" y1="4" x2="8.12" y2="15.88" />
+                  <line x1="14.47" y1="14.48" x2="20" y2="20" />
+                  <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Corte Unisex</h3>
+              <p class="service-card__desc">
+                Cortes modernos y clásicos para mujer, hombre y niños, adaptados a tu rostro, textura de cabello y estilo cotidiano.
+              </p>
+            </div>
+            <div class="service-card__footer">
+              <span>Mujer · Hombre · Niños</span>
+              <a href="reservar.php" class="service-card__link">
+                Reservar →
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Nutrición y Tratamientos</h3>
+              <p class="service-card__desc">
+                Baños de crema, nutrición intensiva y recuperación capilar para devolver vitalidad, fuerza y control del frizz.
+              </p>
+            </div>
+            <div class="service-card__footer">
+              <span>Cuidado profundo</span>
+              <a href="reservar.php" class="service-card__link">
+                Reservar →
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Peinados &amp; Brushing</h3>
+              <p class="service-card__desc">
+                Brushing, ondas, recogidos y peinados para eventos sociales, fiestas o simplemente para sentirte renovada todos los días.
+              </p>
+            </div>
+            <div class="service-card__footer">
+              <span>Eventos y diario</span>
+              <a href="reservar.php" class="service-card__link">
+                Reservar →
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Iluminación &amp; Reflejos</h3>
+              <p class="service-card__desc">
+                Mechas, balayage e iluminación sutil pensada para aportar dimensión y luz natural sin descuidar la fibra capilar.
+              </p>
+            </div>
+            <div class="service-card__footer">
+              <span>Asesoramiento de color</span>
+              <a href="reservar.php" class="service-card__link">
+                Reservar →
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <div class="service-card__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Asesoramiento Personalizado</h3>
+              <p class="service-card__desc">
+                ¿Querés cambiar de look y no sabés por dónde empezar? Evaluamos tu cabello y elegimos juntos la mejor opción.
+              </p>
+            </div>
+            <div class="service-card__footer">
+              <span>Atención a medida</span>
+              <a href="reservar.php" class="service-card__link">
+                Consultar →
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre el salón -->
+    <section class="section section--sand" id="salon">
+      <div class="container">
+        <div class="about__grid">
+          <div>
+            <span class="eyebrow">Sobre Nosotros</span>
+            <h2 class="section-title">Un salón cercano, cálido y enfocado en resultados reales</h2>
+            <p class="section-subtitle">
+              En <strong>STYLOS SALON UNISEX</strong> creemos que ir a la peluquería es un momento para
+              disfrutar. Cada turno se atiende con tiempo, escuchando lo que querés lograr y cuidando tu pelo paso a paso.
+            </p>
+
+            <div class="about__highlights">
+              <div class="highlight-box">
+                <div class="highlight-box__num">4,3 ★</div>
+                <div class="highlight-box__label">Valoración promedio en Google Maps</div>
+              </div>
+              <div class="highlight-box">
+                <div class="highlight-box__num">Unisex</div>
+                <div class="highlight-box__label">Atención para mujeres, hombres y niños</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__card">
+            <div class="about__stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote class="about__quote">
+              “Excelente atención y muy buenos trabajos. Se nota el cariño y la dedicación de Anita en cada trabajo de color.”
+            </blockquote>
+            <div class="about__author">
+              <span>Reseña destacada de clientes en Google Maps · Las Flores</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section class="section" id="resenas">
+      <div class="container">
+        <div class="reviews__top">
+          <div>
+            <span class="eyebrow">Opiniones</span>
+            <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+            <p class="section-subtitle">
+              La confianza de quienes vuelven al salón es nuestra mejor carta de presentación.
+            </p>
+          </div>
+
+          <div class="rating-pill">
+            <div class="rating-pill__score">4,3</div>
+            <div>
+              <div class="rating-pill__stars" aria-label="4.3 de 5 estrellas">★★★★☆</div>
+              <div class="rating-pill__count">Basado en 7 reseñas en Google</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews__grid">
+          <article class="review-card">
+            <div>
+              <div class="review-card__stars">★★★★★</div>
+              <p class="review-card__text">
+                “Muy buena atención desde que llegás. Anita trabaja espectacular con el color y te deja el pelo hermoso y cuidado.”
+              </p>
+            </div>
+            <div class="review-card__footer">
+              <span>Cliente en Google Maps</span>
+              <span>Coloración</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-card__stars">★★★★★</div>
+              <p class="review-card__text">
+                “Excelentes trabajos y un ambiente súper agradable. Siempre salgo conforme con el corte y el trato.”
+              </p>
+            </div>
+            <div class="review-card__footer">
+              <span>Cliente en Google Maps</span>
+              <span>Atención</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div>
+              <div class="review-card__stars">★★★★★</div>
+              <p class="review-card__text">
+                “Muy recomendable peluquería unisex en Las Flores. Prolijidad, buena onda y precios acordes.”
+              </p>
+            </div>
+            <div class="review-card__footer">
+              <span>Cliente en Google Maps</span>
+              <span>Salón Unisex</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horarios y Ubicación -->
+    <section class="section section--dark" id="horarios">
+      <div class="container">
+        <div style="margin-bottom: 44px;">
+          <span class="eyebrow">Visitános</span>
+          <h2 class="section-title">Horarios y ubicación</h2>
+          <p class="section-subtitle">
+            Te esperamos en Avenida Sarmiento 271, Las Flores. Reservá tu turno con anticipación.
+          </p>
+        </div>
+
+        <div class="visit__grid">
+          <!-- Horarios -->
+          <div class="schedule-card">
+            <h3 class="schedule-card__title">Horarios de atención</h3>
+            <ul class="schedule-list">
+              <li class="schedule-list__row is-closed" data-day="1">
+                <span class="schedule-list__day">Lunes</span>
+                <span class="schedule-list__hours">Cerrado</span>
+              </li>
+              <li class="schedule-list__row" data-day="2">
+                <span class="schedule-list__day">Martes</span>
+                <span class="schedule-list__hours">17:30 – 20:30</span>
+              </li>
+              <li class="schedule-list__row" data-day="3">
+                <span class="schedule-list__day">Miércoles</span>
+                <span class="schedule-list__hours">09:00 – 12:00 · 16:30 – 20:30</span>
+              </li>
+              <li class="schedule-list__row" data-day="4">
+                <span class="schedule-list__day">Jueves</span>
+                <span class="schedule-list__hours">09:00 – 12:00 · 16:30 – 20:30</span>
+              </li>
+              <li class="schedule-list__row" data-day="5">
+                <span class="schedule-list__day">Viernes</span>
+                <span class="schedule-list__hours">09:00 – 12:00 · 16:30 – 20:30</span>
+              </li>
+              <li class="schedule-list__row" data-day="6">
+                <span class="schedule-list__day">Sábado</span>
+                <span class="schedule-list__hours">09:00 – 12:00 · 17:30 – 20:30</span>
+              </li>
+              <li class="schedule-list__row is-closed" data-day="0">
+                <span class="schedule-list__day">Domingo</span>
+                <span class="schedule-list__hours">Cerrado</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contacto y Mapa -->
+          <div class="location-card">
+            <h3 class="location-card__title">Contacto directo</h3>
+
+            <div class="contact-items">
+              <div>
+                <div class="contact-item__label">Dirección</div>
+                <div class="contact-item__value">
+                  Avenida Sarmiento 271, B7200<br />
+                  Las Flores, Provincia de Buenos Aires
+                </div>
+              </div>
+
+              <div>
+                <div class="contact-item__label">Teléfono / WhatsApp</div>
+                <a href="tel:+5492244425227" class="contact-item__value">+54 9 2244 42-5227</a>
+              </div>
+
+              <div>
+                <div class="contact-item__label">Correo electrónico</div>
+                <a href="mailto:stylos_ana@hotmail.com" class="contact-item__value">stylos_ana@hotmail.com</a>
+              </div>
+
+              <div>
+                <div class="contact-item__label">Facebook</div>
+                <a
+                  href="https://www.facebook.com/search/top?q=stylos%20salon%20unisex"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-item__value"
+                >
+                  stylos salon unisex ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="location-card__actions">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Avenida+Sarmiento+271,+Las+Flores,+Buenos+Aires"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary"
+              >
+                Abrir en Google Maps
+              </a>
+              <a
+                href="https://wa.me/5492244425227"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline-light"
+              >
+                Escribir por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA final -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2 class="cta-banner__title">¿Querés renovar tu look?</h2>
+            <p class="cta-banner__desc">
+              Reservá tu lugar de forma rápida y sencilla. Elegí el servicio y coordinamos tu horario.
+            </p>
+          </div>
+          <a href="reservar.php" class="btn btn--primary">
+            Reservar mi turno
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong>STYLOS SALON UNISEX</strong> · Av. Sarmiento 271, Las Flores, Buenos Aires
+      </div>
+      <div class="footer__links">
+        <a href="tel:+5492244425227">+54 9 2244 42-5227</a>
+        <a href="mailto:stylos_ana@hotmail.com">stylos_ana@hotmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante WhatsApp -->
+  <a
+    href="https://wa.me/5492244425227"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Contactar por WhatsApp"
+    title="Escribinos por WhatsApp"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.99c0 1.76.46 3.48 1.34 4.99L2 22l5.16-1.35a9.95 9.95 0 0 0 4.87 1.24h.01c5.52 0 9.99-4.47 9.99-9.99C22.03 6.47 17.56 2 12.03 2zm5.81 14.21c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.83 2.04.9 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z" />
+    </svg>
+  </a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
