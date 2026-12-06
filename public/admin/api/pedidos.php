@@ -228,12 +228,12 @@ try {
             }
 
             $totalFormateado = number_format($pedidoActual['total'], 2, ',', '.');
-            $asunto = "¡Tu pedido #{$pedidoActual['id']} ha sido confirmado! - Por Más Tango";
+            $asunto = "¡Tu pedido #{$pedidoActual['id']} ha sido confirmado! - Más Tango Con Vos";
 
             $mensajeHTML = "
                 <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;'>
                     <div style='background-color: #111827; padding: 20px; text-align: center; color: #ffffff;'>
-                        <h1 style='margin: 0; font-size: 22px;'>Por Más Tango</h1>
+                        <h1 style='margin: 0; font-size: 22px;'>Más Tango Con Vos</h1>
                     </div>
                     <div style='padding: 24px; color: #374151;'>
                         <h2 style='color: #059669; margin-top: 0;'>¡Pago verificado exitosamente!</h2>
@@ -276,12 +276,12 @@ try {
 
         // CASO B: Notificación de Despacho con Código de Seguimiento
         if ($seDespacho) {
-            $asunto = "¡Tu pedido #{$pedidoActual['id']} ya está en camino! - Por Más Tango";
+            $asunto = "¡Tu pedido #{$pedidoActual['id']} ya está en camino! - Más Tango Con Vos";
 
             $mensajeHTML = "
                 <div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;'>
                     <div style='background-color: #111827; padding: 20px; text-align: center; color: #ffffff;'>
-                        <h1 style='margin: 0; font-size: 22px;'>Por Más Tango</h1>
+                        <h1 style='margin: 0; font-size: 22px;'>Más Tango Con Vos</h1>
                     </div>
                     <div style='padding: 24px; color: #374151;'>
                         <h2 style='color: #2563eb; margin-top: 0;'>¡Tu paquete ha sido despachado!</h2>

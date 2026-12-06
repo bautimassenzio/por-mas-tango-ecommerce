@@ -15,62 +15,8 @@ require_once __DIR__ . '/../src/conexion.php';
 
 $method = $_SERVER['REQUEST_METHOD'];
 
-// Soporte para FormData con archivos simulando PUT
-if ($method === 'POST' && isset($_POST['_method']) && strtoupper($_POST['_method']) === 'PUT') {
-    $method = 'PUT_FORM_DATA';
-}
-
 try {
     switch ($method) {
-
-        case 'PUT_FORM_DATA':
-        // Petición multipart/form-data proveniente del formulario de edición con archivos
-        $id = $_POST['id'] ?? null;
-        $nombre = $_POST['nombre'] ?? '';
-        $descripcion = $_POST['descripcion'] ?? '';
-        $precio = $_POST['precio'] ?? 0;
-        $tag = $_POST['tag'] ?? null;
-
-        if (!$id) {
-            http_response_code(400);
-            echo json_encode(["error" => "ID de producto requerido"]);
-            exit;
-        }
-
-        // 1. Actualizar datos base de la prenda
-        $stmt = $pdo->prepare("UPDATE productos SET nombre = ?, descripcion = ?, precio = ?, tag = ? WHERE id = ?");
-        $stmt->execute([$nombre, $descripcion, $precio, $tag, $id]);
-
-        // 2. Guardar nuevas imágenes si fueron enviadas
-        if (isset($_FILES['imagenes']) && !empty($_FILES['imagenes']['name'][0])) {
-            $totalArchivos = count($_FILES['imagenes']['name']);
-            
-            // Obtener el orden actual más alto
-            $stmtMax = $pdo->prepare("SELECT COALESCE(MAX(orden), -1) as max_orden FROM imagenes_producto WHERE producto_id = ?");
-            $stmtMax->execute([$id]);
-            $maxOrden = (int) $stmtMax->fetchColumn();
-
-            for ($i = 0; $i < $totalArchivos; $i++) {
-                if ($_FILES['imagenes']['error'][$i] === UPLOAD_ERR_OK) {
-                    $tmpName = $_FILES['imagenes']['tmp_name'][$i];
-                    $name = basename($_FILES['imagenes']['name'][$i]);
-                    $ext = pathinfo($name, PATHINFO_EXTENSION);
-                    
-                    $filename = "prod_" . $id . "_" . uniqid() . "." . $ext;
-                    $uploadPath = __DIR__ . '/../uploads/' . $filename;
-
-                    if (move_uploaded_file($tmpName, $uploadPath)) {
-                        $maxOrden++;
-                        $urlRelativa = "uploads/" . $filename;
-                        $stmtImg = $pdo->prepare("INSERT INTO imagenes_producto (producto_id, imagen, orden) VALUES (?, ?, ?)");
-                        $stmtImg->execute([$id, $urlRelativa, $maxOrden]);
-                    }
-                }
-            }
-        }
-
-        echo json_encode(["success" => true, "message" => "Producto e imágenes actualizados con éxito"]);
-        break;
 
         case 'GET':
             if (isset($_GET['id'])) {

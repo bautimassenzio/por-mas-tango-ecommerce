@@ -128,4 +128,4 @@ ob_start();
 
 <?php
 $contenido = ob_get_clean();
-copiar_diseño_base($contenido, "Ventas por Mayor - Por Más Tango");
+copiar_diseño_base($contenido, "Ventas por Mayor - Más Tango Con Vos");

@@ -77,5 +77,5 @@ ob_start();
 
 <?php
 $contenido = ob_get_clean(); 
-copiar_diseño_base($contenido, "¡Gracias por tu compra! - Por Mas Tango");
+copiar_diseño_base($contenido, "¡Gracias por tu compra! - Más Tango Con Vos");
 ?>

@@ -43,7 +43,7 @@ function copiar_admin_layout($contenido, $titulo = "Panel de Control", $pagina_a
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title><?= htmlspecialchars($titulo) ?> - Por Mas Tango Admin</title>
+        <title><?= htmlspecialchars($titulo) ?> - Más Tango Con Vos Admin</title>
         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,7 +59,7 @@ function copiar_admin_layout($contenido, $titulo = "Panel de Control", $pagina_a
         <aside id="sidebar-desktop" class="w-64 bg-[#141412] text-stone-400 flex flex-col justify-between hidden md:flex border-r border-stone-200/10 flex-shrink-0">
             <div>
                 <div class="text-white font-serif font-bold text-xl tracking-wide px-6 pt-6 pb-8">
-                    Por Mas Tango<span class="text-[#c5a880] font-sans text-xs uppercase tracking-widest block mt-1 font-light">Control Panel</span>
+                    Más Tango Con Vos<span class="text-[#c5a880] font-sans text-xs uppercase tracking-widest block mt-1 font-light">Control Panel</span>
                 </div>
                 <nav class="space-y-1 px-3">
                     <?php foreach ($nav_items as $key => $item): 
@@ -98,7 +98,7 @@ function copiar_admin_layout($contenido, $titulo = "Panel de Control", $pagina_a
         <aside id="sidebar-mobile" class="fixed inset-y-0 left-0 w-64 bg-[#141412] text-stone-400 z-40 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col justify-between">
             <div>
                 <div class="flex items-center justify-between text-white font-serif font-bold text-xl tracking-wide px-6 pt-6 pb-8">
-                    Por Mas Tango
+                    Más Tango Con Vos
                     <button id="btn-cerrar-sidebar" class="text-stone-500 hover:text-white transition cursor-pointer p-1">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />

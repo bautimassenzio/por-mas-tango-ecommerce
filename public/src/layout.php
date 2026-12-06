@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-function copiar_diseño_base($contenido, $titulo = "Por Más Tango - Indumentaria con Alma de Barrio") {
+function copiar_diseño_base($contenido, $titulo = "Más Tango Con Vos - Indumentaria con Alma de Barrio") {
     $cantidad_carrito = 0;
     $items_carrito = [];
     
@@ -47,7 +47,7 @@ function copiar_diseño_base($contenido, $titulo = "Por Más Tango - Indumentari
 
                 <!-- Brand/Logo -->
                 <div class="text-2xl font-serif font-bold tracking-tight">
-                    <a href="index.php">Por Más Tango<span class="text-stone-400 font-light">.</span></a>
+                    <a href="index.php">Más Tango Con Vos<span class="text-stone-400 font-light">.</span></a>
                 </div>
                 
                 <!-- Menú Desktop (Oculto en celular) -->
@@ -144,7 +144,7 @@ function copiar_diseño_base($contenido, $titulo = "Por Más Tango - Indumentari
 
                 <!-- Footer del menú móvil -->
                 <div class="border-t border-stone-200 pt-4 text-center text-[11px] text-stone-400">
-                    <p class="font-serif italic text-stone-600 mb-1">Por Más Tango</p>
+                    <p class="font-serif italic text-stone-600 mb-1">Más Tango Con Vos</p>
                     <p>Indumentaria con Alma de Barrio</p>
                 </div>
             </div>
@@ -161,7 +161,7 @@ function copiar_diseño_base($contenido, $titulo = "Por Más Tango - Indumentari
                 
                 <!-- Nombre y Derechos (Centrado Principal) -->
                 <div class="text-center">
-                    <p class="font-serif italic text-base text-stone-800 mb-0.5">Por Más Tango</p>
+                    <p class="font-serif italic text-base text-stone-800 mb-0.5">Más Tango Con Vos</p>
                     <p>&copy; <?= date('Y') ?> — Todos los derechos reservados.</p>
                 </div>
 

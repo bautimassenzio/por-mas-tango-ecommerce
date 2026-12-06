@@ -49,5 +49,5 @@ ob_start();
 
 <?php
 $contenido = ob_get_clean();
-copiar_diseño_base($contenido, "Nuestra Historia - Por Mas Tango");
+copiar_diseño_base($contenido, "Nuestra Historia - Más Tango Con Vos");
 ?>

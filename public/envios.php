@@ -86,5 +86,5 @@ ob_start();
 
 <?php
 $contenido = ob_get_clean();
-copiar_diseño_base($contenido, "Envíos - Por Mas Tango");
+copiar_diseño_base($contenido, "Envíos - Más Tango Con Vos");
 ?>

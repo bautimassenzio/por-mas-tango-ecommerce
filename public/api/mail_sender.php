@@ -19,7 +19,7 @@ function enviarEmailNotificacion($emailDestino, $nombreDestino, $asunto, $mensaj
         $mail->CharSet    = 'UTF-8';
 
         // --- 2. REMITENTE Y DESTINATARIO ---
-        $mail->setFrom('pormastango@gmail.com', 'Por Más Tango Web');
+        $mail->setFrom('pormastango@gmail.com', 'Más Tango Con Vos Web');
         $mail->addAddress($emailDestino, $nombreDestino);
 
         // Si se pasa un correo de respuesta (el mail del cliente mayorista)

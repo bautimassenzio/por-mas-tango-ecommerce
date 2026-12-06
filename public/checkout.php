@@ -195,5 +195,5 @@ ob_start();
 
 <?php
 $contenido = ob_get_clean(); 
-copiar_diseño_base($contenido, "Finalizar Compra — Por Mas Tango");
+copiar_diseño_base($contenido, "Finalizar Compra — Más Tango Con Vos");
 ?>

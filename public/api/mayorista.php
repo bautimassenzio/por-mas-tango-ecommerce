@@ -59,7 +59,7 @@ try {
     // 3. Envío por Gmail SMTP (usando tu helper mail_sender.php)
     $mailEnviado = enviarEmailNotificacion(
         'pormastango@gmail.com',
-        'Administración Por Más Tango',
+        'Administración Más Tango Con Vos',
         $asunto,
         $body,
         $email,

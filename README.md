@@ -1,6 +1,6 @@
-# 🛍️ Por Más Tango — E-commerce Web & Módulo Turnero
+# 🛍️ Más Tango Con Vos — E-commerce Web & Módulo Turnero
 
-Sitio web de e-commerce desarrollado para la marca de indumentaria urbana **Por Más Tango**, que además integra un módulo independiente de **gestión de turnos y PWA** para **STYLOS SALON UNISEX** (`/public/peluqueria`).
+Sitio web de e-commerce desarrollado para la marca de indumentaria urbana **Más Tango Con Vos**, que además integra un módulo independiente de **gestión de turnos y PWA** para **STYLOS SALON UNISEX** (`/public/peluqueria`).
 
 El proyecto fue construido con **PHP**, **MySQL**, **JavaScript** y **Tailwind CSS / CSS3**, ofreciendo una experiencia moderna, responsive y orientada tanto a la venta online como a la reserva de turnos desde dispositivos móviles.
 
@@ -11,7 +11,7 @@ El proyecto fue construido con **PHP**, **MySQL**, **JavaScript** y **Tailwind C
 > **Sitio web:**
 
 ```
-https://por-mastango.com.ar
+https://mastangoconvos.com.ar
 ```
 
 ---
@@ -30,7 +30,7 @@ https://por-mastango.com.ar
 
 ## ✨ Funcionalidades
 
-### 🛍️ E-commerce (Por Más Tango)
+### 🛍️ E-commerce (Más Tango Con Vos)
 * 🛍️ Catálogo dinámico de productos.
 * 🛒 Carrito de compras con almacenamiento en sesión (`$_SESSION`).
 * 👨‍💼 Panel de administración para la gestión del e-commerce.
@@ -93,4 +93,4 @@ https://github.com/bautimassenzio
 
 ## 📄 Licencia
 
-Este proyecto fue desarrollado con fines comerciales para **Por Más Tango** y **STYLOS SALON UNISEX**.
+Este proyecto fue desarrollado con fines comerciales para **Más Tango Con Vos** y **STYLOS SALON UNISEX**.

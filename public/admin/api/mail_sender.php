@@ -22,7 +22,7 @@ function enviarEmailNotificacion($emailCliente, $nombreCliente, $asunto, $mensaj
 
         // --- 2. REMITENTE Y DESTINATARIO ---
         // En setFrom poné el mail con el que te registraste
-        $mail->setFrom('pormastango@gmail.com', 'Por Más Tango');
+        $mail->setFrom('pormastango@gmail.com', 'Más Tango Con Vos');
         $mail->addAddress($emailCliente, $nombreCliente);
 
         // --- 3. CONTENIDO DEL CORREO ---

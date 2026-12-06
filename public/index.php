@@ -26,5 +26,5 @@ ob_start();
 
 <?php
 $contenido = ob_get_clean(); 
-copiar_diseño_base($contenido, "Por Mas Tango - Tienda de Tango");
+copiar_diseño_base($contenido, "Más Tango Con Vos - Tienda de Tango");
 ?>
