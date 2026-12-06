@@ -34,6 +34,9 @@
         <span class="topbar__subtitle" id="topbarDate">Cargando fecha...</span>
       </div>
       <div class="topbar__actions">
+        <button type="button" class="topbar__btn-secondary" data-open-calendar>
+          📅 Calendario
+        </button>
         <button type="button" class="topbar__btn-secondary" data-open-horarios>
           🕒 Horarios
         </button>
@@ -58,10 +61,10 @@
 
     <!-- Resumen simple en 2 tarjetas amplias -->
     <section class="kpis" aria-label="Resumen">
-      <button type="button" class="kpi-card" data-filter-shortcut="hoy">
-        <span class="kpi-card__label">Turnos de hoy</span>
+      <button type="button" class="kpi-card" data-open-calendar>
+        <span class="kpi-card__label">Turnos próximos</span>
         <span class="kpi-card__value" id="kpiHoy">0</span>
-        <span class="kpi-card__sub">Tocá para ver hoy</span>
+        <span class="kpi-card__sub">Hoy y próximos días</span>
       </button>
 
       <button type="button" class="kpi-card" id="kpiPendientesCard" data-filter-shortcut="web">
@@ -150,6 +153,50 @@
         </button>
       </div>
     </form>
+  </div>
+
+  <!-- Pantalla dedicada de Calendario Mensual -->
+  <div class="modal-screen" id="calendarScreen" aria-hidden="true" role="dialog" aria-labelledby="calendarTitle">
+    <div class="modal-screen__header">
+      <button type="button" class="back-btn" data-close-calendar>
+        ← Volver
+      </button>
+      <h2 class="modal-screen__title" id="calendarTitle">Calendario</h2>
+    </div>
+
+    <div class="calendar-content">
+      <div class="calendar-box">
+        <div class="calendar-nav">
+          <button type="button" class="calendar-nav__btn" id="calPrevMonth" aria-label="Mes anterior">‹</button>
+          <div class="calendar-nav__label" id="calMonthLabel">Diciembre 2026</div>
+          <button type="button" class="calendar-nav__btn" id="calNextMonth" aria-label="Mes siguiente">›</button>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span>Lun</span>
+          <span>Mar</span>
+          <span>Mié</span>
+          <span>Jue</span>
+          <span>Vie</span>
+          <span>Sáb</span>
+          <span>Dom</span>
+        </div>
+
+        <div class="calendar-grid" id="calGrid"></div>
+      </div>
+
+      <div class="calendar-day-header">
+        <div>
+          <h3 class="calendar-day-title" id="calDayTitle">Turnos del día</h3>
+          <span class="calendar-day-count" id="calDayCount">0 turnos</span>
+        </div>
+        <button type="button" class="calendar-add-btn" id="calAddForDayBtn">
+          + Agendar este día
+        </button>
+      </div>
+
+      <div class="appointments" id="calDayList"></div>
+    </div>
   </div>
 
   <!-- Pantalla dedicada para editar Horarios y Bloqueos -->

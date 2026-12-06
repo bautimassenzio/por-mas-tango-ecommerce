@@ -171,7 +171,7 @@
   }
 
   function updateKPIs() {
-    if (kpiHoyEl) kpiHoyEl.textContent = String(kpis.hoy ?? 0);
+    if (kpiHoyEl) kpiHoyEl.textContent = String(kpis.proximos ?? kpis.hoy ?? 0);
     if (kpiPendientesEl) kpiPendientesEl.textContent = String(kpis.pendientes_web ?? 0);
     if (kpiPendientesCard) {
       kpiPendientesCard.classList.toggle('kpi-card--alert', (kpis.pendientes_web ?? 0) > 0);
@@ -206,6 +206,53 @@
     return m >= 60 ? `${m / 60 === 1 ? '1 h' : `${m} min`}` : `${m} min`;
   }
 
+  function renderAppointmentCard(appt) {
+    const waBtn = appt.cliente_telefono
+      ? `<a href="${buildWhatsAppUrl(appt)}" target="_blank" rel="noopener noreferrer" class="action-btn action-btn--wa">WhatsApp</a>`
+      : '';
+
+    const confirmBtn =
+      appt.estado === 'pendiente'
+        ? `<button type="button" class="action-btn action-btn--confirm" data-action="confirmado" data-id="${appt.id}">✓ Confirmar</button>`
+        : '';
+
+    const doneBtn =
+      appt.estado === 'confirmado'
+        ? `<button type="button" class="action-btn action-btn--done" data-action="atendido" data-id="${appt.id}">✓ Atendido</button>`
+        : '';
+
+    const cancelBtn =
+      appt.estado !== 'cancelado' && appt.estado !== 'atendido'
+        ? `<button type="button" class="action-btn action-btn--cancel" data-action="cancelado" data-id="${appt.id}">Cancelar</button>`
+        : '';
+
+    const durLabel = formatDurationLabel(appt.duracion_min);
+
+    return `
+      <article class="appt-card appt-card--${appt.estado}">
+        <div class="appt-card__top">
+          <div>
+            <div class="appt-card__time">${escapeHtml(appt.hora)} hs</div>
+            <span class="appt-card__date">${escapeHtml(formatDateHuman(appt.fecha))} · ${escapeHtml(durLabel)}</span>
+          </div>
+          <span class="badge badge--${appt.estado}">${STATUS_LABELS[appt.estado] || appt.estado}</span>
+        </div>
+
+        <div class="appt-card__body">
+          <div class="appt-card__client">${escapeHtml(appt.cliente_nombre)}</div>
+          ${appt.cliente_telefono ? `<div class="appt-card__phone">Tel: ${escapeHtml(appt.cliente_telefono)}</div>` : ''}
+        </div>
+
+        <div class="appt-card__actions">
+          ${confirmBtn}
+          ${doneBtn}
+          ${waBtn}
+          ${cancelBtn}
+        </div>
+      </article>
+    `;
+  }
+
   function render() {
     updateKPIs();
 
@@ -227,54 +274,7 @@
       return;
     }
 
-    listEl.innerHTML = appointments
-      .map((appt) => {
-        const waBtn = appt.cliente_telefono
-          ? `<a href="${buildWhatsAppUrl(appt)}" target="_blank" rel="noopener noreferrer" class="action-btn action-btn--wa">WhatsApp</a>`
-          : '';
-
-        const confirmBtn =
-          appt.estado === 'pendiente'
-            ? `<button type="button" class="action-btn action-btn--confirm" data-action="confirmado" data-id="${appt.id}">✓ Confirmar</button>`
-            : '';
-
-        const doneBtn =
-          appt.estado === 'confirmado'
-            ? `<button type="button" class="action-btn action-btn--done" data-action="atendido" data-id="${appt.id}">✓ Atendido</button>`
-            : '';
-
-        const cancelBtn =
-          appt.estado !== 'cancelado' && appt.estado !== 'atendido'
-            ? `<button type="button" class="action-btn action-btn--cancel" data-action="cancelado" data-id="${appt.id}">Cancelar</button>`
-            : '';
-
-        const durLabel = formatDurationLabel(appt.duracion_min);
-
-        return `
-          <article class="appt-card appt-card--${appt.estado}">
-            <div class="appt-card__top">
-              <div>
-                <div class="appt-card__time">${escapeHtml(appt.hora)} hs</div>
-                <span class="appt-card__date">${escapeHtml(formatDateHuman(appt.fecha))} · ${escapeHtml(durLabel)}</span>
-              </div>
-              <span class="badge badge--${appt.estado}">${STATUS_LABELS[appt.estado] || appt.estado}</span>
-            </div>
-
-            <div class="appt-card__body">
-              <div class="appt-card__client">${escapeHtml(appt.cliente_nombre)}</div>
-              ${appt.cliente_telefono ? `<div class="appt-card__phone">Tel: ${escapeHtml(appt.cliente_telefono)}</div>` : ''}
-            </div>
-
-            <div class="appt-card__actions">
-              ${confirmBtn}
-              ${doneBtn}
-              ${waBtn}
-              ${cancelBtn}
-            </div>
-          </article>
-        `;
-      })
-      .join('');
+    listEl.innerHTML = appointments.map(renderAppointmentCard).join('');
   }
 
   async function fetchAppointments() {
@@ -371,6 +371,9 @@
       else if (nuevoEstado === 'cancelado') showToast('Turno cancelado');
 
       fetchAppointments();
+      if (calendarScreen?.classList.contains('is-open')) {
+        fetchCalendarMonth();
+      }
     } catch {
       showToast('Error de conexión al actualizar');
     }
@@ -435,12 +438,12 @@
     });
   }
 
-  function openNewScreen() {
+  function openNewScreen(presetDate = '') {
     if (!screenEl) return;
-    const hoy = getTodayISO(0);
+    const targetDate = presetDate || getTodayISO(0);
     if (turnoFechaInput) {
-      turnoFechaInput.value = hoy;
-      syncQuickDayButtons(hoy);
+      turnoFechaInput.value = targetDate;
+      syncQuickDayButtons(targetDate);
     }
     screenEl.classList.add('is-open');
     screenEl.setAttribute('aria-hidden', 'false');
@@ -455,7 +458,7 @@
   }
 
   document.querySelectorAll('[data-open-new]').forEach((btn) => {
-    btn.addEventListener('click', openNewScreen);
+    btn.addEventListener('click', () => openNewScreen());
   });
 
   document.querySelectorAll('[data-close-new]').forEach((btn) => {
@@ -515,6 +518,219 @@
       } catch {
         showToast('Error de conexión al guardar');
       }
+    });
+  }
+
+  // =========================================================================
+  // Calendario Mensual
+  // =========================================================================
+  const calendarScreen = document.getElementById('calendarScreen');
+  const calMonthLabel = document.getElementById('calMonthLabel');
+  const calPrevMonthBtn = document.getElementById('calPrevMonth');
+  const calNextMonthBtn = document.getElementById('calNextMonth');
+  const calGrid = document.getElementById('calGrid');
+  const calDayTitle = document.getElementById('calDayTitle');
+  const calDayCount = document.getElementById('calDayCount');
+  const calDayList = document.getElementById('calDayList');
+  const calAddForDayBtn = document.getElementById('calAddForDayBtn');
+
+  const MONTH_NAMES = [
+    'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+    'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+  ];
+
+  const todayISO = getTodayISO(0);
+  const [initY, initM] = todayISO.split('-').map(Number);
+  let calYear = initY;
+  let calMonth = initM; // 1..12
+  let calSelectedDate = todayISO;
+  let calMonthAppointments = [];
+
+  function renderCalendarGrid() {
+    if (!calGrid) return;
+    if (calMonthLabel) {
+      calMonthLabel.textContent = `${MONTH_NAMES[calMonth - 1]} ${calYear}`;
+    }
+
+    const firstDay = new Date(calYear, calMonth - 1, 1);
+    const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+    // Lunes = 0 ... Domingo = 6
+    const startOffset = (firstDay.getDay() + 6) % 7;
+
+    const byDate = {};
+    calMonthAppointments.forEach((a) => {
+      if (a.estado === 'cancelado') return;
+      if (!byDate[a.fecha]) {
+        byDate[a.fecha] = { count: 0, hasPending: false };
+      }
+      byDate[a.fecha].count++;
+      if (a.estado === 'pendiente') {
+        byDate[a.fecha].hasPending = true;
+      }
+    });
+
+    const cells = [];
+    for (let i = 0; i < startOffset; i++) {
+      cells.push('<div class="cal-day cal-day--empty"></div>');
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const mmStr = String(calMonth).padStart(2, '0');
+      const ddStr = String(d).padStart(2, '0');
+      const iso = `${calYear}-${mmStr}-${ddStr}`;
+      const info = byDate[iso];
+      const isToday = iso === todayISO;
+      const isSelected = iso === calSelectedDate;
+
+      const badgeHtml = info
+        ? `<span class="cal-day__badge ${info.hasPending ? 'cal-day__badge--pending' : ''}">${info.count}</span>`
+        : '';
+
+      const hasClass = info
+        ? info.hasPending
+          ? 'cal-day--has-pending'
+          : 'cal-day--has-turns'
+        : '';
+
+      cells.push(`
+        <button
+          type="button"
+          class="cal-day ${hasClass} ${isToday ? 'cal-day--today' : ''} ${isSelected ? 'is-selected' : ''}"
+          data-cal-date="${iso}"
+        >
+          <span class="cal-day__num">${d}</span>
+          ${badgeHtml}
+        </button>
+      `);
+    }
+
+    calGrid.innerHTML = cells.join('');
+    renderCalendarDayList();
+  }
+
+  function renderCalendarDayList() {
+    if (!calDayList) return;
+    const dayItems = calMonthAppointments.filter((a) => a.fecha === calSelectedDate);
+
+    if (calDayTitle) {
+      const [y, m, d] = calSelectedDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const label = calSelectedDate === todayISO
+        ? 'Hoy'
+        : `${DAY_NAMES[dt.getDay()]} ${d}/${m}`;
+      calDayTitle.textContent = `Turnos · ${label}`;
+    }
+
+    if (calDayCount) {
+      calDayCount.textContent =
+        dayItems.length === 1 ? '1 turno' : `${dayItems.length} turnos`;
+    }
+
+    if (dayItems.length === 0) {
+      calDayList.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state__title">Sin turnos este día</div>
+          <p>Tocá "+ Agendar este día" si querés anotar uno.</p>
+        </div>
+      `;
+      return;
+    }
+
+    calDayList.innerHTML = dayItems.map(renderAppointmentCard).join('');
+  }
+
+  async function fetchCalendarMonth() {
+    const mmStr = String(calMonth).padStart(2, '0');
+    const mesParam = `${calYear}-${mmStr}`;
+    try {
+      const res = await authFetch(`${API_URL}?filtro=mes&mes=${mesParam}`);
+      const data = await res.json();
+      if (!res.ok || !data.ok) return;
+      calMonthAppointments = data.turnos || [];
+      renderCalendarGrid();
+    } catch {
+      showToast('No se pudo cargar el calendario');
+    }
+  }
+
+  function openCalendarScreen() {
+    if (!calendarScreen) return;
+    calendarScreen.classList.add('is-open');
+    calendarScreen.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    fetchCalendarMonth();
+  }
+
+  function closeCalendarScreen() {
+    if (!calendarScreen) return;
+    calendarScreen.classList.remove('is-open');
+    calendarScreen.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-calendar]').forEach((btn) => {
+    btn.addEventListener('click', openCalendarScreen);
+  });
+
+  document.querySelectorAll('[data-close-calendar]').forEach((btn) => {
+    btn.addEventListener('click', closeCalendarScreen);
+  });
+
+  if (calPrevMonthBtn) {
+    calPrevMonthBtn.addEventListener('click', () => {
+      calMonth--;
+      if (calMonth < 1) {
+        calMonth = 12;
+        calYear--;
+      }
+      calSelectedDate = `${calYear}-${String(calMonth).padStart(2, '0')}-01`;
+      fetchCalendarMonth();
+    });
+  }
+
+  if (calNextMonthBtn) {
+    calNextMonthBtn.addEventListener('click', () => {
+      calMonth++;
+      if (calMonth > 12) {
+        calMonth = 1;
+        calYear++;
+      }
+      calSelectedDate = `${calYear}-${String(calMonth).padStart(2, '0')}-01`;
+      fetchCalendarMonth();
+    });
+  }
+
+  if (calGrid) {
+    calGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cal-date]');
+      if (!btn) return;
+      calSelectedDate = btn.dataset.calDate;
+      renderCalendarGrid();
+    });
+  }
+
+  if (calDayList) {
+    calDayList.addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const id = Number(btn.dataset.id);
+      const nuevoEstado = btn.dataset.action;
+      const appt = calMonthAppointments.find((a) => Number(a.id) === id);
+      if (!appt) return;
+
+      if (nuevoEstado === 'cancelado') {
+        openCancelModal(appt);
+        return;
+      }
+
+      await updateAppointmentStatus(id, nuevoEstado);
+    });
+  }
+
+  if (calAddForDayBtn) {
+    calAddForDayBtn.addEventListener('click', () => {
+      closeCalendarScreen();
+      openNewScreen(calSelectedDate);
     });
   }
 

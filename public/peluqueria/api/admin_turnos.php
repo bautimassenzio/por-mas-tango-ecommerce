@@ -12,16 +12,17 @@ try {
     if ($method === 'GET') {
         $filtro = $_GET['filtro'] ?? 'hoy';
         $fechaParam = $_GET['fecha'] ?? '';
+        $mesParam = $_GET['mes'] ?? '';
 
         $hoy = date('Y-m-d');
         $manana = date('Y-m-d', strtotime('+1 day'));
 
-        $stmtHoy = $pdo->prepare("
+        $stmtProximos = $pdo->prepare("
             SELECT COUNT(*) FROM pelu_turnos
-            WHERE fecha = :hoy AND estado != 'cancelado'
+            WHERE fecha >= :hoy AND estado IN ('pendiente', 'confirmado')
         ");
-        $stmtHoy->execute([':hoy' => $hoy]);
-        $kpiHoy = (int) $stmtHoy->fetchColumn();
+        $stmtProximos->execute([':hoy' => $hoy]);
+        $kpiProximos = (int) $stmtProximos->fetchColumn();
 
         $kpiPendientes = (int) $pdo->query("
             SELECT COUNT(*) FROM pelu_turnos
@@ -42,6 +43,12 @@ try {
         } elseif ($filtro === 'fecha' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaParam)) {
             $where = 'fecha = :fecha';
             $params[':fecha'] = $fechaParam;
+        } elseif ($filtro === 'mes' && preg_match('/^\d{4}-\d{2}$/', $mesParam)) {
+            $inicioMes = $mesParam . '-01';
+            $finMes = date('Y-m-t', strtotime($inicioMes));
+            $where = 'fecha BETWEEN :inicio AND :fin';
+            $params[':inicio'] = $inicioMes;
+            $params[':fin'] = $finMes;
         }
 
         $stmtList = $pdo->prepare("
@@ -66,7 +73,7 @@ try {
             'ok'     => true,
             'turnos' => $stmtList->fetchAll(),
             'kpis'   => [
-                'hoy'            => $kpiHoy,
+                'proximos'       => $kpiProximos,
                 'pendientes_web' => $kpiPendientes,
             ],
         ]);
