@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Conservar header Authorization para las APIs con token
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Enrutar stylospeluqueria.com.ar hacia /peluqueria/ de forma transparente
+    RewriteCond %{HTTP_HOST} ^(www\.)?stylospeluqueria\.com\.ar$ [NC]
+    RewriteCond %{REQUEST_URI} !^/peluqueria/
+    RewriteRule ^(.*)$ /peluqueria/$1 [L]
+</IfModule>

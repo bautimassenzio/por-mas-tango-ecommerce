@@ -12,6 +12,9 @@
     content="Solicitá tu turno online en STYLOS SALON UNISEX, Av. Sarmiento 271, Las Flores."
   />
 
+  <link rel="icon" type="image/png" sizes="192x192" href="admin/img/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="admin/img/apple-touch-icon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link

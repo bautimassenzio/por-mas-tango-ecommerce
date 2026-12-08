@@ -313,7 +313,7 @@ button {
       rgba(20, 18, 16, 0.76) 52%,
       rgba(20, 18, 16, 0.45) 100%
     ),
-    url('../img/hero-salon.jpg');
+    url('../img/hero-salon.jpg?v=2');
   background-size: cover;
   background-position: center;
   transform: scale(1.02);
